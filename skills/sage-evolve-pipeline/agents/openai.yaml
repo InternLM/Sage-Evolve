@@ -1,0 +1,5 @@
+interface:
+  display_name: "SFT Evolution Pipeline"
+  short_description: "Run the resumable end-to-end SFT agent workflow"
+  default_prompt: "Use $sage-evolve-pipeline to configure, run, or resume the end-to-end SFT self-evolution campaign."
+

@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0",
+  "dataset_id": "LIFBench",
+  "input": "./datasets/LIFBench/prepared/lifbench.jsonl",
+  "enabled": true,
+  "rollout": {
+    "max_tokens": 65536,
+    "timeout_seconds": 1200,
+    "temperature": 1,
+    "top_p": 1,
+    "max_workers": 32
+  },
+  "judge": {
+    "protocol": "openai_chat",
+    "api_base": "https://api.openai.com/v1/chat/completions",
+    "model": "gpt-4o",
+    "system_prompt": "Placeholder only. LIFBench is scored 100% deterministically by scripts/lifbench_eval.py using the official rule-based ARS pipeline (EvaluateFunc.py + ARS_Scores.py, SHA-256 verified). There is NO LLM judge anywhere in LIFBench. This field exists solely to satisfy dataset-config validation and is never sent to any judge endpoint.",
+    "prompt_template": "Placeholder only. LIFBench scoring is rule-based; no judge prompt is ever constructed. See scripts/lifbench_eval.py.\n\n{rubric}\n\n{evaluation_item}",
+    "rubric": "LIFBench ARS (Automated Rubric-based Scoring): per-task rule-based rubric functions return component scores whose normalized sum is the item total_score in [0,1]; ARS_t = mean(total_score) per task; headline ARS_overall = task-weighted macro wavg (w_t = task_total_pts / sum task_total_pts); IFS (coefficient of variation over Expression/Variable/Length) reported as a secondary stability figure. No LLM judge.",
+    "input_mode": "full_messages",
+    "response_format": "structured_json",
+    "pass_threshold": 0.5,
+    "temperature": 0,
+    "top_p": 1,
+    "max_tokens": 4096,
+    "timeout_seconds": 300,
+    "retries": 3,
+    "max_workers": 16,
+    "api_key_config": "shared_eval"
+  },
+  "fields": {},
+  "metadata_fields": [],
+  "metadata_optional_fields": [],
+  "sampling": {
+    "max_samples": null,
+    "seed": 42
+  },
+  "distribution": {
+    "backend": "pdp_disk_mq",
+    "num_processes": 1,
+    "batch_size": 4
+  }
+}

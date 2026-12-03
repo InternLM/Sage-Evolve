@@ -1,0 +1,4 @@
+interface:
+  display_name: "Experiment Memory"
+  short_description: "Track experiment lineage and evidence-backed memory"
+  default_prompt: "Use $experiment-memory to maintain the parent-linked experiment tree, audit design gaps, and distill evidence-backed conclusions across iterations."

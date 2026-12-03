@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+title: "Sage Evolve: A Self-Evolving Post-Training Framework Driven by Blackbox Dynamic Observation"
+message: "If you use Sage Evolve in your work, please cite this repository."
+type: software
+authors:
+  - name: "InternLM"
+version: "0.1.0"
+date-released: "2026-12-01"
+url: "https://sage-evolve.github.io/"
+license: Apache-2.0
+keywords:
+  - llm
+  - post-training
+  - training
+  - agent-pipeline
+  - self-evolution
+  - xtuner
+  - verl
+  - slime
+  - miles
+  - areal

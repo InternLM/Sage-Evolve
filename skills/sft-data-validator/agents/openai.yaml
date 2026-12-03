@@ -1,0 +1,4 @@
+interface:
+  display_name: "SFT Data Validator"
+  short_description: "Minimal JSONL structural validator with user-extensible custom rule hooks"
+  default_prompt: "Use $sft-data-validator to run minimal JSON/JSONL structural validation (plus any user-defined --custom-validator rules) on candidate SFT datasets before training and produce validation_record.json."

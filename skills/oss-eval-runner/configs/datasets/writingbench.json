@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "dataset_id": "WritingBench",
+  "input": "./datasets/WritingBench/prepared/writingbench.jsonl",
+  "enabled": true,
+  "evaluation_method": "writingbench",
+  "rollout": {
+    "max_tokens": 16000,
+    "timeout_seconds": 600,
+    "temperature": 0.7,
+    "top_p": 0.8,
+    "allow_truncated": true
+  },
+  "judge": {
+    "api_base": "https://api.openai.com/v1/chat/completions",
+    "model": "gpt-4o",
+    "system_prompt": "You are an expert evaluator with extensive experience in evaluating response of given query.",
+    "prompt_template": "Rubric:\n{rubric}\n\nEvaluation item:\n{evaluation_item}",
+    "rubric": "WritingBench scores each query against its five instance-specific criteria. The official per-criterion prompt, the query, the candidate response, and each criterion's 1-10 scoring bands are assembled internally per criterion; this template is unused.",
+    "input_mode": "full_messages",
+    "response_format": "writingbench",
+    "pass_threshold": 0.5,
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "max_tokens": 2048,
+    "timeout_seconds": 300,
+    "retries": 3
+  },
+  "metadata_fields": [],
+  "metadata_optional_fields": [],
+  "sampling": {"max_samples": null, "seed": 42},
+  "distribution": {"backend": "pdp_disk_mq", "num_processes": 4, "batch_size": 16}
+}

@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0",
+  "dataset_id": "MultiChallenge",
+  "input": "./datasets/MultiChallenge/prepared/multichallenge.jsonl",
+  "enabled": true,
+  "evaluation_method": "multichallenge",
+  "rollout": {
+    "max_tokens": 65536,
+    "timeout_seconds": 600,
+    "temperature": 1,
+    "top_p": 0.95,
+    "allow_truncated": true,
+    "retries": 10
+  },
+  "judge": {
+    "api_base": "https://api.openai.com/v1/chat/completions",
+    "model": "gemini-2.5-pro",
+    "system_prompt": null,
+    "prompt_template": "Rubric:\n{rubric}\n\nEvaluation item:\n{evaluation_item}\n\nMultiChallenge assembles the official YES/NO judge prompt internally from the candidate response and the per-item TARGET_QUESTION; this template is unused.",
+    "rubric": "MultiChallenge scores each conversation on a single instance-specific YES/NO criterion (the TARGET_QUESTION). The judge reads only the candidate's final answer, emits reasoning plus a YES/NO verdict, and the item passes when the verdict equals the item's PASS_CRITERIA. Judge model is Gemini 2.5 Pro, matching the official leaderboard's 2026-02 update; the YES/NO judge prompt and pass rule reproduce src/evaluator.py.",
+    "input_mode": "full_messages",
+    "response_format": "multichallenge",
+    "structured_output": true,
+    "pass_threshold": 0.5,
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "max_tokens": 8192,
+    "timeout_seconds": 300,
+    "retries": 6
+  },
+  "metadata_fields": [],
+  "metadata_optional_fields": [],
+  "sampling": {
+    "max_samples": null,
+    "seed": 42
+  },
+  "distribution": {
+    "backend": "pdp_disk_mq",
+    "num_processes": 4,
+    "batch_size": 12
+  }
+}

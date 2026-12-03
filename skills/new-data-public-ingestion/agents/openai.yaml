@@ -1,0 +1,4 @@
+interface:
+  display_name: "New Data Public Ingestion"
+  short_description: "Ingest public data and route weak responses for upgrade"
+  default_prompt: "Use $new-data-public-ingestion to discover and download immutable public data, convert labeled records to the target SFT schema, assess response quality, and validate the final data before training."

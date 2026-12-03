@@ -1,0 +1,4 @@
+interface:
+  display_name: "Iteration Logger"
+  short_description: "Record auditable experiment iteration timelines"
+  default_prompt: "Use $iteration-logger to record detailed progress, actions, jobs, artifacts, failures, and status for every experiment iteration."

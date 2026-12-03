@@ -1,0 +1,4 @@
+interface:
+  display_name: "Experiment Plan"
+  short_description: "Freeze one evidence-backed next experiment plan"
+  default_prompt: "Use $experiment-plan to turn current evaluation evidence and campaign memory into one minimally confounded iteration plan."

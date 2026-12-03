@@ -1,0 +1,109 @@
+{
+  "schema_version": "1.0",
+  "campaign_id": "training-self-evolution-verl-demo",
+  "campaign_root": "../experiments/training-self-evolution-verl-demo",
+  "skills_root": "../skills",
+  "required_environment": [],
+  "baseline": {
+    "experiment_id": "baseline",
+    "checkpoint": "/absolute/path/to/parent-checkpoint",
+    "eval_record": "/absolute/path/to/complete-parent-eval-record.json",
+    "result": "baseline"
+  },
+  "iteration": {
+    "id": "iter_001",
+    "experiment_id": "exp-001",
+    "parent_experiment_id": "baseline",
+    "relation": "child",
+    "hypothesis": "Targeted verified data for the weakest capability slice improves its direct-parent evaluation without material regression elsewhere.",
+    "change_summary": "Add one immutable verified data recipe while keeping the base model, training recipe, and evaluation protocol fixed.",
+    "changed_variables": [
+      "data_recipe"
+    ]
+  },
+  "inputs": {
+    "objective": "Build and evaluate one evidence-backed training data iteration on the verl trainer.",
+    "base_model": "/absolute/path/to/base-model",
+    "parent_checkpoint": "/absolute/path/to/parent-checkpoint",
+    "source_dataset": "/absolute/path/to/source.jsonl",
+    "public_data_target": "Describe the benchmark, subskill, domain, language, and license constraints.",
+    "eval_groups": [
+      "text_think_64k"
+    ],
+    "training_budget": {
+      "epochs": 1,
+      "preferred_gpus": 8,
+      "minimum_gpus": 1
+    },
+    "training": {
+      "framework": "verl",
+      "framework_root": "/absolute/path/to/verl",
+      "gpus_per_node": 8,
+      "num_nodes": 1,
+      "max_steps": 100,
+      "sequence_length": 32768,
+      "global_batch_size": 128,
+      "seed": 42
+    }
+  },
+  "harness": "codex",
+  "codex": {
+    "binary": "codex",
+    "sandbox": "workspace-write",
+    "approve_for_me": true,
+    "stage_timeout_seconds": 21600,
+    "model": null,
+    "profile": null,
+    "extra_args": []
+  },
+  "claude_code": {
+    "binary": "claude",
+    "permission_mode": "acceptEdits",
+    "add_dirs": [],
+    "settings": null,
+    "stage_timeout_seconds": 21600,
+    "model": null,
+    "extra_args": []
+  },
+  "opencode": {
+    "binary": "opencode",
+    "auto_approve": true,
+    "stage_timeout_seconds": 21600,
+    "model": null,
+    "agent": null,
+    "variant": null,
+    "extra_args": []
+  },
+  "deepseek": {
+    "binary": "dsh",
+    "profile": "headless",
+    "patches": [],
+    "stage_timeout_seconds": 21600,
+    "extra_args": []
+  },
+  "pipeline": {
+    "enabled_stages": [
+      "evaluation_results_analyzer",
+      "experiment_memory_update",
+      "experiment_plan",
+      "new_data_public_ingestion",
+      "sft_data_validator",
+      "sft_runner",
+      "self_eval_runner"
+    ]
+  },
+  "stages": {
+    "new_data_public_ingestion": {
+      "instructions": "Use only sources and licenses approved for training. Keep protected evaluation splits out of the training recipe."
+    },
+    "sft_data_validator": {
+      "instructions": "Freeze an ordered recipe manifest that points to the accepted immutable outputs of enabled data branches, then validate every referenced shard."
+    },
+    "sft_runner": {
+      "instructions": "Pin the verl surface from the configured checkout, record the reasoning render mode explicitly in the conversion manifest, and keep the post-training HuggingFace export fatal so a trained-but-unexported job fails instead of stalling the monitor."
+    },
+    "self_eval_runner": {
+      "instructions": "Run only the dataset IDs present in the self-eval enabled_datasets allowlist; a non-match is a clean zero-request skip. Dry-run first, then copy complete immutable artifacts into this iteration before succeeding."
+    }
+  }
+}

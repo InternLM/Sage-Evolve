@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "enabled_datasets": [
+    "AA-LCR",
+    "HardMTBench",
+    "DiscoX",
+    "IFMTBench",
+    "AcademicEval",
+    "WritingBench",
+    "ResearchRubrics",
+    "MultiChallenge",
+    "SummHay",
+    "DiverseSumm",
+    "LIFBench",
+    "LongGenBench",
+    "CodeMMLU"
+  ],
+  "api_key_config": "shared_eval",
+  "distribution": {
+    "backend": "pdp_disk_mq",
+    "num_processes": 4,
+    "batch_size": 32
+  }
+}

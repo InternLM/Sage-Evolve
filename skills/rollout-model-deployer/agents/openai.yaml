@@ -1,0 +1,4 @@
+interface:
+  display_name: "Rollout Model Deployer"
+  short_description: "Start, verify, and stop local vLLM or SGLang inference servers"
+  default_prompt: "Use $rollout-model-deployer to start a local vLLM or SGLang OpenAI-compatible inference server, verify readiness, and tear it down after evaluation."

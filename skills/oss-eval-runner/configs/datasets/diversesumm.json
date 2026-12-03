@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0",
+  "dataset_id": "DiverseSumm",
+  "input": "./datasets/DiverseSumm/prepared/diversesumm.jsonl",
+  "enabled": true,
+  "rollout": {
+    "max_tokens": 65536,
+    "timeout_seconds": 1200,
+    "temperature": 1,
+    "top_p": 1,
+    "max_workers": 32
+  },
+  "judge": {
+    "protocol": "openai_chat",
+    "api_base": "https://api.openai.com/v1/chat/completions",
+    "model": "gpt-4o",
+    "system_prompt": "Placeholder only. DiverseSumm is scored by scripts/diversesumm_eval.py, which builds each per-story Coverage-Likert judge prompt verbatim from the official prompt figure text (SHA-256 verified against the pinned constants inside that script). This field exists solely to satisfy dataset-config validation and is never sent to the judge.",
+    "prompt_template": "Placeholder only. See scripts/diversesumm_eval.py; the real Coverage-Likert prompt is built from the checksummed official prompt template.\n\n{rubric}\n\n{evaluation_item}",
+    "rubric": "DiverseSumm Coverage-Likert (paper Table 5 recommended protocol): one GPT-4o judge call per story grades how much of the story's question-and-answer set is covered by the candidate summary on a 1-10 scale ([[rating]]); the dataset score is the mean raw rating across all 245 stories (paper Table 6 size_coverage convention). The paper's judge is gpt-4/gpt-4-0613; only gpt-4o is reachable on this channel, so scores carry a known judge-version drift.",
+    "input_mode": "full_messages",
+    "response_format": "structured_json",
+    "pass_threshold": 0.5,
+    "temperature": 0,
+    "top_p": 1,
+    "max_tokens": 4096,
+    "timeout_seconds": 300,
+    "retries": 3,
+    "max_workers": 32,
+    "api_key_config": "shared_eval"
+  },
+  "fields": {
+    "reference": "reference"
+  },
+  "metadata_fields": [],
+  "sampling": {
+    "max_samples": null,
+    "seed": 42
+  },
+  "distribution": {
+    "backend": "pdp_disk_mq",
+    "num_processes": 1,
+    "batch_size": 4
+  }
+}

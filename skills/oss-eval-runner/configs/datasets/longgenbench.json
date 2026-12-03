@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "dataset_id": "LongGenBench",
+  "input": "./datasets/LongGenBench/prepared/longgenbench.jsonl",
+  "enabled": true,
+  "rollout": {
+    "max_tokens": 65536,
+    "timeout_seconds": 1200,
+    "temperature": 1,
+    "top_p": 1,
+    "max_workers": 32
+  },
+  "judge": {
+    "protocol": "openai_chat",
+    "api_base": "https://api.openai.com/v1/chat/completions",
+    "model": "gpt-4o",
+    "system_prompt": "Placeholder only. LongGenBench is scored by scripts/longgenbench_eval.py, which builds each per-check yes/no judge prompt verbatim from the official eval.py:create_prompts 3-shot examples (embedded + SHA-256 self-checked). This field exists solely to satisfy dataset-config validation and is never sent to the judge.",
+    "prompt_template": "Placeholder only. See scripts/longgenbench_eval.py; the real per-check prompt is the checksummed 3-shot yes/no template from the official eval.py.\n\n{rubric}\n\n{evaluation_item}",
+    "rubric": "LongGenBench check-based scoring (Wu et al., ICLR 2025): split (prefix+candidate) on '#*#' into blocks, index blocks by regex '{type} (\\d+)', rule-based Completion Rate over required blocks; then a per-check yes/no verdict (Llama-3.3-70B, 3-shot) for every once/range/periodic check whose block was generated. Headline STIC-1 = mean per-type yes-rate over present blocks (repo 'Average Accuracy', code-authoritative); CR reported alongside. Broken down by tier (16K/32K) and (tier,type).",
+    "input_mode": "full_messages",
+    "response_format": "structured_json",
+    "pass_threshold": 0.5,
+    "temperature": 0,
+    "top_p": 1,
+    "max_tokens": 4096,
+    "seed": 42,
+    "timeout_seconds": 300,
+    "retries": 3,
+    "max_workers": 32,
+    "api_key_config": "shared_eval"
+  },
+  "fields": {
+    "reference": "reference"
+  },
+  "metadata_fields": [],
+  "sampling": {
+    "max_samples": null,
+    "seed": 42
+  },
+  "distribution": {
+    "backend": "pdp_disk_mq",
+    "num_processes": 1,
+    "batch_size": 4
+  }
+}

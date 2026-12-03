@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0",
+  "dataset_id": "CodeMMLU",
+  "input": "./datasets/CodeMMLU/prepared/codemmlu_fund3000.jsonl",
+  "enabled": true,
+  "rollout": {
+    "max_tokens": 65536,
+    "timeout_seconds": 600,
+    "temperature": 1.0,
+    "top_p": 1,
+    "max_workers": 48,
+    "allow_truncated": true
+  },
+  "judge": {
+    "protocol": "openai_chat",
+    "api_base": "https://api.openai.com/v1/chat/completions",
+    "model": "gpt-4o",
+    "system_prompt": "Placeholder only. CodeMMLU is scored 100% deterministically by scripts/codemmlu_eval.py: the candidate reply is lowercased by the official process_response transformation (minus its base-model stop-token truncation) and then the official three-tier answer-letter regex parse_answer is applied (both vendored verbatim from FSoft-AI4Code/CodeMMLU@2999a6a src/codemmlu/task_utils.py), and the extracted option letter is compared to the golden letter. There is NO LLM judge anywhere in CodeMMLU. This field exists solely to satisfy dataset-config validation and is never sent to any judge endpoint.",
+    "prompt_template": "Placeholder only. CodeMMLU scoring is rule-based; no judge prompt is ever constructed. See scripts/codemmlu_eval.py.\n\n{rubric}\n\n{evaluation_item}",
+    "rubric": "CodeMMLU accuracy: a row counts as correct iff the option letter extracted from the candidate reply equals the golden letter. Headline = micro-average accuracy over all 19878 rows (verified against the official leaderboard: reconstructing three models' results.json rows from the paper's Table 9 per-subset scores weighted by HF row counts reproduces pass@1.complete / syntactic_accuracy / semantic_accuracy / realtask_accuracy to within 0.03pp, while a 9-subset macro average is off by ~10pp). Leaderboard's three category columns (syntactic / semantic / fundamental-task) and all 9 per-subset accuracies are reported alongside. No LLM judge.",
+    "input_mode": "full_messages",
+    "response_format": "structured_json",
+    "pass_threshold": 0.5,
+    "temperature": 0,
+    "top_p": 1,
+    "max_tokens": 4096,
+    "timeout_seconds": 300,
+    "retries": 3,
+    "max_workers": 16,
+    "api_key_config": "shared_eval"
+  },
+  "fields": {},
+  "metadata_fields": [],
+  "metadata_optional_fields": [],
+  "sampling": {
+    "max_samples": null,
+    "seed": 42
+  },
+  "distribution": {
+    "backend": "pdp_disk_mq",
+    "num_processes": 1,
+    "batch_size": 4
+  },
+  "launch_requirements": {
+    "decode": "temperature=1.0 + top_p=1 (user decision 2026-10-09, second pass: this bench now follows the skill's uniform decode matrix). The official CLI default is greedy temperature=0.0; pass --temperature 0.0 to codemmlu_run.py for the on-leaderboard口径. NOTE: temperature=1.0 is a SAMPLING setting, so results are NOT bit-comparable to the greedy leaderboard numbers and carry run-to-run noise.",
+    "max_tokens": "65536 (user decision 2026-10-09), NOT the official CLI default of 128. The official 128 suits base-model completion of a bare 'Answer: ' cue; a chat/reasoning model needs headroom or its reply is truncated before it states an option. allow_truncated=true so a truncated-but-non-empty reply is still extracted rather than FAILED.",
+    "prompt_mode": "zeroshot only. The leaderboard is zeroshot (reproduced from the paper's Table 9, not Table 10 few-shot or Table 11 cot_zs). Templates are vendored verbatim per subset; fewshot/cot variants are NOT prepared.",
+    "prompt_delivery": "The whole official completion-style prompt is sent as ONE user message (user decision 2026-10-09). Upstream has no chat template at all (bare instruction_prefix/assistant_prefix, both defaulting to \"\"), so no official chat口径 exists.",
+    "extraction_pipeline": "Official lowercasing preprocessor WITHOUT the base-model stop-token truncation, then the official parse_answer (user decision 2026-10-09). Upstream ships process_response + parse_answer but wires neither (backends carry a TODO, acc_evaluate is pass), so there is no official calling convention. Measured on 108 cached gpt-4o replies: strict parse_answer 64.8%, upstream-as-is 62.0% (20 replies truncated at markdown '###' headers, losing the answer), lowercase-without-truncation 75.9% and best in 8 of 9 subsets. All three conventions are recorded per row (judgments.jsonl variants) and in eval_record.extraction_variants so a run can be re-cut without a re-rollout.",
+    "subset_scope": "FROZEN 3000-item set (user request 2026-10-10): code_completion 164 + code_repair 76 + fill_in_the_middle 2129 (all three kept whole) + execution_prediction 631 (deterministically down-sampled from 6006 by sha256('codemmlu-fund3000:' + id)). Snapshot sha256 b4591daced72fd5a... — the SAME 3000 items every run, which is what makes cross-model numbers comparable. Do not enable sampling.max_samples here, and do not regenerate the snapshot.",
+    "note": "100% rule-based accuracy; the judge block is a schema placeholder and never fires. `accuracy` is the micro average over the 3,000 frozen rows — NOT comparable to the 19,878-row CodeMMLU headline (different subset mix). timeout_seconds=600 + max_workers=48: reasoning models can run away on execution_prediction items (observed 1806s = 600s x 3 retries on ~1.8% of them), so the shorter timeout keeps the worker pool moving."
+  }
+}

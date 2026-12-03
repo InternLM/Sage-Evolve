@@ -1,0 +1,9 @@
+{
+  "schema_version": "1.0", "dataset_id": "ResearchRubrics",
+  "input": "./datasets/ResearchRubrics/prepared/researchrubrics.jsonl",
+  "enabled": true, "evaluation_method": "researchrubrics",
+  "rollout": {"max_tokens": 32768, "timeout_seconds": 900, "temperature": 0.7, "top_p": 0.8},
+  "judge": {"api_base": "https://api.openai.com/v1/chat/completions", "model": "gemini-2.5-pro", "system_prompt": "You are a rigorous ResearchRubrics evaluator.", "prompt_template": "Rubric: {rubric}\n\nEvaluation item: {evaluation_item}", "rubric": "Use the criterion supplied in each judge request.", "input_mode": "full_messages", "response_format": "researchrubrics", "pass_threshold": 0.5, "temperature": 0.0, "top_p": 1.0, "max_tokens": 1024, "timeout_seconds": 300, "retries": 3},
+  "metadata_fields": [], "metadata_optional_fields": [],
+  "sampling": {"max_samples": null, "seed": 42}, "distribution": {"backend": "pdp_disk_mq", "num_processes": 4, "batch_size": 8}
+}

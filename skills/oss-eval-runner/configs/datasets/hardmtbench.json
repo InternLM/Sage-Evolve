@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0",
+  "dataset_id": "HardMTBench",
+  "input": "./datasets/HardMTBench/HardMTBench.jsonl",
+  "enabled": true,
+  "rollout": {
+    "api_base": "https://api.openai.com/v1/chat/completions",
+    "model": "gpt-5.5",
+    "prompt_template": "Translate the following {source_language} text into {target_language}. Return only the translation with no explanation.\n\n{source_text}",
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "max_tokens": 64000,
+    "timeout_seconds": 300,
+    "retries": 3,
+    "max_workers": 4
+  },
+  "judge": {
+    "api_base": "https://api.openai.com/v1/chat/completions",
+    "model": "gpt-5",
+    "system_prompt": null,
+    "prompt_template": "Rate this translation from {source_language} to {target_language} against the human reference using an integer from 0 to 100. Use 0 when no meaning is preserved and 100 for perfect meaning and grammar.\n\n{source_language} source: \"{source_text}\"\n{target_language} human reference: {official_answer}\n{target_language} machine translation: \"{candidate_answer}\"\n\nReturn exactly one integer from 0 to 100 and nothing else. Do not explain your answer.\nScore:",
+    "rubric": "Reference-based GEMBA direct assessment on a 0-to-100 scale.",
+    "input_mode": "translation_source_reference",
+    "response_format": "gemba_da",
+    "pass_threshold": null,
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "max_tokens": 4096
+  },
+  "fields": {
+    "prompt": "source_text"
+  },
+  "metadata_fields": [
+    "source_language",
+    "target_language",
+    "domain",
+    "sub_domain",
+    "domain_keywords",
+    "terminology",
+    "scores"
+  ],
+  "sampling": {
+    "max_samples": null,
+    "seed": 42
+  },
+  "distribution": {
+    "backend": "pdp_disk_mq",
+    "num_processes": 4,
+    "batch_size": 32
+  }
+}

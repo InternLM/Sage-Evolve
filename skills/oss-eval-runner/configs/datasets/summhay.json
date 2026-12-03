@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0",
+  "dataset_id": "SummHay",
+  "input": "./datasets/SummHay/prepared/summhay.jsonl",
+  "enabled": true,
+  "rollout": {
+    "max_tokens": 65536,
+    "timeout_seconds": 1200,
+    "temperature": 1,
+    "top_p": 1,
+    "max_workers": 32
+  },
+  "judge": {
+    "protocol": "openai_chat",
+    "api_base": "https://api.openai.com/v1/chat/completions",
+    "model": "gpt-4o",
+    "system_prompt": "Placeholder only. SummHay is scored by scripts/summhay_eval.py, which builds each per-insight judge prompt verbatim from the official prompts/eval_summhay.txt (SHA-256 verified). This field exists solely to satisfy dataset-config validation and is never sent to the judge.",
+    "prompt_template": "Placeholder only. See scripts/summhay_eval.py; the real per-insight coverage prompt comes from the checksummed official prompts/eval_summhay.txt.\n\n{rubric}\n\n{evaluation_item}",
+    "rubric": "SummHay per-insight coverage (NO/PARTIAL/FULL) via GPT-4o, plus deterministic citation-F1 from the hit bullet's markers versus the gold reference documents; joint = coverage * citation. Aggregated by flat-pooling per-insight scores across all subtopics then taking the mean.",
+    "input_mode": "full_messages",
+    "response_format": "structured_json",
+    "pass_threshold": 0.5,
+    "temperature": 0,
+    "top_p": 1,
+    "max_tokens": 4096,
+    "timeout_seconds": 300,
+    "retries": 3,
+    "max_workers": 32,
+    "api_key_config": "shared_eval"
+  },
+  "fields": {
+    "reference": "reference"
+  },
+  "metadata_fields": [],
+  "sampling": {
+    "max_samples": null,
+    "seed": 42
+  },
+  "distribution": {
+    "backend": "pdp_disk_mq",
+    "num_processes": 1,
+    "batch_size": 4
+  }
+}

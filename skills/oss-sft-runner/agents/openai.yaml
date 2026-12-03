@@ -1,0 +1,4 @@
+interface:
+  display_name: "OSS SFT Runner"
+  short_description: "Freeze and launch one SFT training run via bash on xtuner, verl, slime, miles, or areal"
+  default_prompt: "Use $oss-sft-runner to independently prepare, validate, and launch one SFT training run via bash on the campaign-configured training framework, then return its exact local launch record."

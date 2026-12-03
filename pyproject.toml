@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sageevolve"
+version = "0.1.0"
+description = "Resumable, evidence-driven post-training self-evolution pipeline"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["PyYAML>=6"]
+
+[project.scripts]
+sage-evolve = "src.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["src*"]

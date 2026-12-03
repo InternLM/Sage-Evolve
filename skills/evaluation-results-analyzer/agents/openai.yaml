@@ -1,0 +1,4 @@
+interface:
+  display_name: "Evaluation Results Analyzer"
+  short_description: "Audit scores, predictions, errors, and uncertainty"
+  default_prompt: "Use $evaluation-results-analyzer to analyze this evaluation against its direct parent."

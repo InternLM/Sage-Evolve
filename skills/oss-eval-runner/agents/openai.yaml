@@ -1,0 +1,4 @@
+interface:
+  display_name: "OSS Eval Runner"
+  short_description: "Run gated API rollout and judge evaluations"
+  default_prompt: "Use $oss-eval-runner to run a dataset-gated self evaluation through rollout and judge APIs."
