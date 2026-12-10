@@ -70,6 +70,8 @@ Sage Evolve 1.0 把大模型的后训练做成一个由黑盒动态观测驱动�
 - **实验记忆与技能自进化**：跨轮次沉淀实验结果与失败归因，将验证有效的策略周期性提炼为可复用 Skill。
 - **多 Harness 与多训练框架**：同一套自进化闭环无缝适配 4 种 Agent CLI（Claude Code、Codex、OpenCode、DeepSeek）与 5 个开源训练框架（XTuner、verl、slime、miles、AReaL）。
 
+**开源范围说明**：受相关审核限制，当前仓库仅开放部分内容，并非完整版本。完整版本的后续开源计划将在确认后另行公布，感谢理解与关注。
+
 ## 任务案例
 
 <table width="100%">

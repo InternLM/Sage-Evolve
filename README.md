@@ -70,6 +70,8 @@ In code, orchestration is kept separate from domain scripts:
 - **Memory & skill evolution**: Persists experiment outcomes and failure diagnoses across rounds, distilling verified strategies into reusable skills.
 - **Multi-harness & multi-trainer**: Runs the same evolution loop across 4 Agent CLIs (Claude Code, Codex, OpenCode, DeepSeek) and 5 open-source training frameworks (XTuner, verl, slime, miles, AReaL).
 
+**Release Notice**: Due to ongoing review restrictions, this repository currently contains a partial release rather than the full version. Plans for releasing the complete version will be announced at a later date. Thank you for your understanding and interest.
+
 ## Examples
 
 <table width="100%">
