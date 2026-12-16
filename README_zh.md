@@ -8,6 +8,7 @@
 
 <p align="center">
   <a href="https://sage-evolve.github.io/"><img src="https://img.shields.io/badge/Project-Website-00866F?style=flat&amp;labelColor=4B5563" alt="Project Website"></a>&nbsp;
+  <a href="https://arxiv.org/abs/2612.24800"><img src="https://img.shields.io/badge/arXiv-2612.24800-B31B1B?style=flat&amp;labelColor=4B5563" alt="arXiv Paper"></a>&nbsp;
   <a href="pyproject.toml"><img src="https://img.shields.io/badge/Python-3.11%2B-6B7280?style=flat&amp;logo=python&amp;logoColor=FFD43B&amp;labelColor=4B5563" alt="Python 3.11+"></a>&nbsp;
   <a href="docs/training-frameworks_zh.md"><img src="https://img.shields.io/badge/Training%20Backends-5%20(XTuner%20%7C%20verl%20%7C%20slime%20%7C%20miles%20%7C%20AReaL)-00866F?style=flat&amp;labelColor=4B5563" alt="5 Training Backends"></a>&nbsp;
   <a href="src/harness/"><img src="https://img.shields.io/badge/Harnesses-4%20(Claude%20%7C%20Codex%20%7C%20OpenCode%20%7C%20DeepSeek)-00866F?style=flat&amp;labelColor=4B5563" alt="4 Agent Harnesses"></a>&nbsp;
@@ -17,6 +18,7 @@
 
 <p align="center">
   <a href="https://sage-evolve.github.io/">项目主页</a> ·
+  <a href="https://arxiv.org/abs/2612.24800">技术报告</a> ·
   <a href="#项目概览">项目概览</a> ·
   <a href="#核心特性">核心特性</a> ·
   <a href="#任务案例">任务案例</a> ·
@@ -45,7 +47,7 @@ Sage Evolve 1.0 把大模型的后训练做成一个由黑盒动态观测驱动�
 
 <div align="center">
 
-<img src="docs/assets/framework_overview.png" alt="Sage Evolve 架构图" width="680">
+<img src="docs/assets/framework_overview.png" alt="Sage Evolve 架构图" width="760">
 
 </div>
 
@@ -60,6 +62,7 @@ Sage Evolve 1.0 把大模型的后训练做成一个由黑盒动态观测驱动�
 
 ## 最新动态
 
+- **2026-12**：正式发布技术报告 [*Sage Evolve: A Self-Evolving Framework Driven by Blackbox Dynamic Observation*](https://arxiv.org/abs/2612.24800)（`arXiv:2612.24800`）。
 - **2026-12**：将 `xtuner`、`verl`、`slime`、`miles`、`areal` 五个开源训练后端统一收口到 [`skills/oss-sft-runner`](skills/oss-sft-runner/SKILL.md)。
 - **2026-11**：支持 Claude Code、Codex、OpenCode、DeepSeek Harness 四种 Agent CLI，以及可选的 LLM Supervisor 诊断。
 
@@ -196,11 +199,11 @@ docs/       中英双语上手指南、训练框架环境配置与图示
 ## 引用
 
 ```bibtex
-@misc{sageevolve,
-  author       = {{InternLM}},
-  title        = {{Sage Evolve: A Self-Evolving Post-Training Framework Driven by Blackbox Dynamic Observation}},
-  version      = {0.1.0},
-  year         = {2026},
-  url          = {https://sage-evolve.github.io/}
+@article{cheng2026sageevolve,
+  title={Sage Evolve: A Self-Evolving Framework Driven by Blackbox Dynamic Observation},
+  author={Cheng, Guangran and Fang, Youqing and Hu, Xincong and Kong, Lingkai and Shen, Xintian and Sun, Hanyu and Sun, Yanan and Tang, Yinhao and Wu, Yue and Xu, Yicheng and Yang, Lin and Zhang, Zhuo and Zhang, Qi},
+  journal={arXiv preprint arXiv:2612.24800},
+  year={2026},
+  url={https://arxiv.org/abs/2612.24800}
 }
 ```

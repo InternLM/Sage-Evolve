@@ -8,6 +8,7 @@
 
 <p align="center">
   <a href="https://sage-evolve.github.io/"><img src="https://img.shields.io/badge/Project-Website-00866F?style=flat&amp;labelColor=4B5563" alt="Project Website"></a>&nbsp;
+  <a href="https://arxiv.org/abs/2612.24800"><img src="https://img.shields.io/badge/arXiv-2612.24800-B31B1B?style=flat&amp;labelColor=4B5563" alt="arXiv Paper"></a>&nbsp;
   <a href="pyproject.toml"><img src="https://img.shields.io/badge/Python-3.11%2B-6B7280?style=flat&amp;logo=python&amp;logoColor=FFD43B&amp;labelColor=4B5563" alt="Python 3.11+"></a>&nbsp;
   <a href="docs/training-frameworks.md"><img src="https://img.shields.io/badge/Training%20Backends-5%20(XTuner%20%7C%20verl%20%7C%20slime%20%7C%20miles%20%7C%20AReaL)-00866F?style=flat&amp;labelColor=4B5563" alt="5 Training Backends"></a>&nbsp;
   <a href="src/harness/"><img src="https://img.shields.io/badge/Harnesses-4%20(Claude%20%7C%20Codex%20%7C%20OpenCode%20%7C%20DeepSeek)-00866F?style=flat&amp;labelColor=4B5563" alt="4 Agent Harnesses"></a>&nbsp;
@@ -17,6 +18,7 @@
 
 <p align="center">
   <a href="https://sage-evolve.github.io/">Project Page</a> ·
+  <a href="https://arxiv.org/abs/2612.24800">Paper</a> ·
   <a href="#overview">Overview</a> ·
   <a href="#features">Features</a> ·
   <a href="#examples">Examples</a> ·
@@ -45,7 +47,7 @@ Sage Evolve 1.0 turns post-training into an automated research loop driven by bl
 
 <div align="center">
 
-<img src="docs/assets/framework_overview.png" alt="Sage Evolve architecture" width="680">
+<img src="docs/assets/framework_overview.png" alt="Sage Evolve architecture" width="760">
 
 </div>
 
@@ -60,6 +62,7 @@ In code, orchestration is kept separate from domain scripts:
 
 ## News
 
+- **2026-12**: Released our technical report, [*Sage Evolve: A Self-Evolving Framework Driven by Blackbox Dynamic Observation*](https://arxiv.org/abs/2612.24800) (`arXiv:2612.24800`).
 - **2026-12**: Unified all 5 open-source training frameworks (`xtuner`, `verl`, `slime`, `miles`, `areal`) under [`skills/oss-sft-runner`](skills/oss-sft-runner/SKILL.md).
 - **2026-11**: Added support for 4 Agent CLIs (Claude Code, Codex, OpenCode, DeepSeek Harness) and an optional LLM Supervisor.
 
@@ -196,11 +199,11 @@ Pull requests are welcome — see [`CONTRIBUTING.md`](CONTRIBUTING.md). Released
 ## Citation
 
 ```bibtex
-@misc{sageevolve,
-  author       = {{InternLM}},
-  title        = {{Sage Evolve: A Self-Evolving Post-Training Framework Driven by Blackbox Dynamic Observation}},
-  version      = {0.1.0},
-  year         = {2026},
-  url          = {https://sage-evolve.github.io/}
+@article{cheng2026sageevolve,
+  title={Sage Evolve: A Self-Evolving Framework Driven by Blackbox Dynamic Observation},
+  author={Cheng, Guangran and Fang, Youqing and Hu, Xincong and Kong, Lingkai and Shen, Xintian and Sun, Hanyu and Sun, Yanan and Tang, Yinhao and Wu, Yue and Xu, Yicheng and Yang, Lin and Zhang, Zhuo and Zhang, Qi},
+  journal={arXiv preprint arXiv:2612.24800},
+  year={2026},
+  url={https://arxiv.org/abs/2612.24800}
 }
 ```
